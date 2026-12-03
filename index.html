@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="MoMo: Incremental Motion Modeling for Monocular 4D Gaussian Reconstruction">
+  <meta property="og:title" content="MoMo: Incremental Motion Modeling for Monocular 4D Gaussian Reconstruction">
+  <meta property="og:description" content="MoMo grows the motion bases of a scene one by one, only where the remaining track residual is high.">
+  <meta property="og:type" content="website">
+  <title>MoMo</title>
+  <!-- Layout and styles follow nerfies.github.io (CC BY-SA 4.0). -->
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans:400,400i,700" rel="stylesheet">
+  <link rel="stylesheet" href="./static/css/bulma.min.css">
+  <link rel="stylesheet" href="./static/css/index.css">
+  <script src="./static/data.js"></script>
+  <script defer src="./static/js/index.js"></script>
+</head>
+<body>
+
+<section class="hero">
+  <div class="hero-body">
+    <div class="container is-max-desktop has-text-centered">
+      <h1 class="title is-1 publication-title"><span class="momo">MoMo</span>: Incremental <span class="momo">Mo</span>tion <span class="momo">Mo</span>deling<br>for Monocular 4D Gaussian Reconstruction</h1>
+      <div class="is-size-5 publication-authors">
+        <span class="author-block">Yunze Wei</span>
+        <span class="author-block">Lily Goli</span>
+        <span class="author-block">Alec Jacobson</span>
+      </div>
+      <div class="is-size-5 publication-authors">
+        <span class="author-block">University of Toronto</span>
+      </div>
+      <div class="publication-links">
+        <!-- TODO before publishing: put the final paper PDF at static/paper.pdf (or point href at its URL), and replace the arXiv placeholder URL. -->
+        <span class="link-block"><a href="./static/paper.pdf" class="external-link button is-normal is-rounded is-dark">
+          <span class="icon"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 0h7l4 4v11a1 1 0 01-1 1H3a1 1 0 01-1-1V1a1 1 0 011-1zm6.5 1.5V5h3.5L9.5 1.5zM4.5 8h7v1.2h-7zm0 2.6h7v1.2h-7zm0 2.6h4.5v1.2H4.5z"/></svg></span><span>Paper</span></a></span>
+        <span class="link-block"><a href="https://arxiv.org/abs/XXXX.XXXXX" class="external-link button is-normal is-rounded is-dark">
+          <span class="icon"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 2h14v3H1zm1 4h12v8a1 1 0 01-1 1H3a1 1 0 01-1-1zm4 2v1.5h4V8z"/></svg></span><span>arXiv</span></a></span>
+        <span class="link-block"><a class="external-link button is-normal is-rounded is-dark" disabled title="Code to be released">
+          <span class="icon"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></span><span>Code (to be released)</span></a></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="hero teaser">
+  <div class="container is-max-desktop">
+    <div class="hero-body">
+      <video id="teaser" autoplay muted loop playsinline></video>
+      <div class="cols-label" id="teaser-cols"></div>
+      <h2 class="subtitle has-text-centered">
+        <span class="momo">MoMo</span> grows the motion bases of a scene one by one, only where the remaining track residual is high.
+      </h2>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Abstract</h2>
+        <div class="content has-text-justified">
+          <p>4D reconstruction from a single casual video is highly underconstrained. One of the competitive directions for solving
+          monocular dynamic reconstruction remains the low-rank motion model, popularized by Shape of Motion (SoM). In SoM, the movement
+          of every Gaussian is modelled as a blend of a small set of shared rigid motion bases, which regularizes the reconstruction and
+          keeps it compact.</p>
+          <p>We analyze the behaviour of the motion bases over two monocular reconstruction benchmarks and find that SoM's basis
+          optimization leads to overfitting the training views after a mere three to five bases, and that additional bases do not
+          accurately reflect the rigid body motion in the scenes. To solve these problems, we propose MoMo, a progressive bases
+          optimization scheme that starts with only one prominent motion per scene and adds a basis only where the remaining track
+          residual is high, optimizing the number of bases for each scene individually.</p>
+          <p>MoMo matches SoM's novel-view quality on the DyCheck and NVIDIA datasets with fewer bases, 8.1 and 6.0 on average instead
+          of 10, and fewer motion parameters, and it assigns its bases to the moving parts of the scene.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="method">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 has-text-centered">Method</h2>
+    <div class="content has-text-justified">
+      <p><span class="momo">MoMo</span> grows motion bases of a scene one by one, only where the remaining track residual is high, to
+      produce an efficient and regularized motion representation for 4DGS reconstruction. Given an input RGB video, camera poses, depth,
+      and 2D tracks, we output an initialization of motion bases and blending weights for further photometric training. The MoMo Bases
+      panels show the tracked points coloured by their blending weights after each added basis. Video from the DAVIS dataset.</p>
+    </div>
+    <video class="full" id="method-video" aria-label="MoMo method: inputs (video, tracks, cameras, depth); motion bases grown one by one, K = 1 to 9, until the track error is below a threshold; photometric optimization; novel view and motion coefficients"></video>
+    <div class="vbar" id="method-bar" title="Click or drag to seek"></div>
+  </div>
+</section>
+
+<section class="section cmp-section" id="davis">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 has-text-centered">DAVIS</h2>
+    <div class="cmp" data-ds="davis"></div>
+  </div>
+</section>
+
+<section class="section cmp-section" id="nvidia">
+  <div class="container">
+    <h2 class="title is-3 has-text-centered">NVIDIA</h2>
+    <div class="cmp" data-ds="nvidia"></div>
+  </div>
+</section>
+
+<section class="section cmp-section" id="dycheck">
+  <div class="container">
+    <h2 class="title is-3 has-text-centered">DyCheck</h2>
+    <div class="cmp" data-ds="iphone"></div>
+  </div>
+</section>
+
+<section class="section" id="baselines">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 has-text-centered">Comparison to baselines</h2>
+  </div>
+  <div class="container bl-wrap">
+    <div id="bl-grid"></div>
+  </div>
+  <div class="container is-max-desktop">
+    <h3 class="title is-4 has-text-centered table-title">Novel view synthesis and efficiency</h3>
+    <div class="table-container">
+      <table class="paper-table">
+        <thead>
+          <tr><th rowspan="2" class="bottom">Method</th><th colspan="3" class="grp">Novel view synthesis</th><th class="sp"></th><th colspan="5" class="grp">Efficiency</th></tr>
+          <tr><th>PSNR&thinsp;&uarr;</th><th>SSIM&thinsp;&uarr;</th><th>LPIPS&thinsp;&darr;</th><th class="sp"></th><th>#Traj.</th><th>#Params&thinsp;&darr;</th><th>Disk (MB)&thinsp;&darr;</th><th>GPU mem. (GB)&thinsp;&darr;</th><th>FPS&thinsp;&uarr;</th></tr>
+        </thead>
+        <tbody>
+          <tr class="ds"><td colspan="10">DyCheck</td></tr>
+          <tr><td>Gaussian Marbles</td><td style="background:#fec0ab">17.00&dagger;</td><td>&ndash;</td><td style="background:#ffd2a4">0.428&dagger;</td><td class="sp"></td><td>1,163,449</td><td>109.02M</td><td>1030.2</td><td>3.23</td><td>72</td></tr>
+          <tr><td>MoSca</td><td style="background:#ffb1b4"><b>17.16</b></td><td style="background:#fdfddb">0.569</td><td>0.502</td><td class="sp"></td><td>3,261</td><td>11.59M</td><td>152.0</td><td>1.14</td><td>68</td></tr>
+          <tr><td>MotionScale</td><td style="background:#fff5ba">16.39</td><td style="background:#fed2a3">0.611</td><td style="background:#ffc7a5">0.415</td><td class="sp"></td><td>1,395</td><td>7.63M</td><td>52.8</td><td><b>0.17</b></td><td>381</td></tr>
+          <tr><td>HiMoR</td><td>16.04</td><td>0.554</td><td style="background:#ffe4a2">0.445</td><td class="sp"></td><td>636</td><td>2.43M</td><td>52.0</td><td>0.20</td><td>240</td></tr>
+          <tr><td>Shape of Motion, <i>B</i> = 10</td><td style="background:#fdd0a7">16.81</td><td style="background:#ffb3b3">0.638</td><td style="background:#ffb2b1">0.389</td><td class="sp"></td><td>10</td><td>1.81M</td><td>38.8</td><td>0.18</td><td>396</td></tr>
+          <tr><td>Shape of Motion, our <i>B</i></td><td style="background:#fed1a8">16.79</td><td style="background:#ffb3b3">0.638</td><td style="background:#ffb4b0">0.390</td><td class="sp"></td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td></tr>
+          <tr class="ours"><td>Ours</td><td style="background:#fed2a1">16.79</td><td style="background:#ffb2b2"><b>0.639</b></td><td style="background:#ffb2b2"><b>0.387</b></td><td class="sp"></td><td><b>8.1</b></td><td><b>1.43M</b></td><td><b>36.5</b></td><td><b>0.17</b></td><td><b>399</b></td></tr>
+          <tr class="ds"><td colspan="10">NVIDIA Dynamic Scenes</td></tr>
+          <tr><td>Gaussian Marbles</td><td style="background:#fdffea">22.32&dagger;</td><td>&ndash;</td><td style="background:#fee7a4">0.129&dagger;</td><td class="sp"></td><td>166,361</td><td>28.39M</td><td>551.4</td><td>1.60</td><td>87</td></tr>
+          <tr><td>MoSca</td><td style="background:#ffe2a2">22.80</td><td style="background:#fee0a4">0.716</td><td style="background:#ffd1a1">0.118</td><td class="sp"></td><td>8,795</td><td>10.49M</td><td>183.1</td><td>1.20</td><td>90</td></tr>
+          <tr><td>MotionScale</td><td>22.20</td><td>0.678</td><td>0.155</td><td class="sp"></td><td>1,475</td><td>4.79M</td><td>59.7</td><td>0.20</td><td>267</td></tr>
+          <tr><td>HiMoR</td><td style="background:#fdb7ad">23.35</td><td style="background:#ffb3b3">0.748</td><td style="background:#ffb3b1">0.101</td><td class="sp"></td><td>598</td><td>0.89M</td><td>13.8</td><td><b>0.07</b></td><td>274</td></tr>
+          <tr><td>Shape of Motion, <i>B</i> = 10</td><td style="background:#feb2b4"><b>23.40</b></td><td style="background:#feb2b2"><b>0.749</b></td><td style="background:#ffb2b0"><b>0.100</b></td><td class="sp"></td><td>10</td><td>0.67M</td><td>13.9</td><td>0.08</td><td>462</td></tr>
+          <tr><td>Shape of Motion, our <i>B</i></td><td style="background:#ffb5b0">23.37</td><td style="background:#ffb3b3">0.748</td><td style="background:#ffb3af">0.101</td><td class="sp"></td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td></tr>
+          <tr class="ours"><td>Ours</td><td style="background:#ffb4b1">23.38</td><td style="background:#ffb3b3">0.748</td><td style="background:#fcb8af">0.102</td><td class="sp"></td><td><b>6.0</b></td><td><b>0.43M</b></td><td><b>13.1</b></td><td>0.08</td><td><b>466</b></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="paper-caption">MoMo matches the quality of Shape of Motion (SoM) with fewer
+      bases, and stores the fewest motion parameters of all methods. Rendering quality and efficiency metrics, averaged over each dataset. For SoM, we report both
+      its default <i>B</i> = 10 and the <i>B</i> our method converged to for each scene. &dagger; Reported in its paper.</p>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container content has-text-centered">
+    <p>Website template from <a href="https://github.com/nerfies/nerfies.github.io">Nerfies</a>, licensed under
+      <a href="http://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p>
+  </div>
+</footer>
+
+</body>
+</html>
